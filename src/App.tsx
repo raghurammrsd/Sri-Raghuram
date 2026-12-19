@@ -297,58 +297,30 @@ export function App() {
         </section>
 
         {/* ===== ABOUT SECTION ===== */}
-        <section id="about" className="min-h-screen flex flex-col items-center justify-center py-20 px-5 sm:px-8 md:px-10 relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,75,43,0.08),transparent_65%)] pointer-events-none z-0" />
-          {/* 4 Floating Corner 3D Objects from Template */}
+        <section id="about" className="min-h-screen flex flex-col items-center justify-center py-24 sm:py-28 px-5 sm:px-8 md:px-12 relative overflow-hidden">
+          {/* Subtle Architectural Grid + Warm Ambient Glow */}
           <div
-            className="absolute top-[4%] left-[1%] sm:left-[2%] md:left-[4%] w-[120px] sm:w-[160px] md:w-[210px] z-0 tpl-fade-in"
-            style={{ '--fade-x': '-80px', '--fade-y': '0px' } as React.CSSProperties}
-            data-delay="100"
-          >
-            <img
-              src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png"
-              alt="Moon 3D object"
-              className="w-full h-auto"
-            />
-          </div>
-          <div
-            className="absolute bottom-[8%] left-[3%] sm:left-[6%] md:left-[10%] w-[100px] sm:w-[140px] md:w-[180px] z-0 tpl-fade-in"
-            style={{ '--fade-x': '-80px', '--fade-y': '0px' } as React.CSSProperties}
-            data-delay="250"
-          >
-            <img
-              src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png"
-              alt="3D object"
-              className="w-full h-auto"
-            />
-          </div>
-          <div
-            className="absolute top-[4%] right-[1%] sm:right-[2%] md:right-[4%] w-[120px] sm:w-[160px] md:w-[210px] z-0 tpl-fade-in"
-            style={{ '--fade-x': '80px', '--fade-y': '0px' } as React.CSSProperties}
-            data-delay="150"
-          >
-            <img
-              src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png"
-              alt="Lego 3D object"
-              className="w-full h-auto"
-            />
-          </div>
-          <div
-            className="absolute bottom-[8%] right-[3%] sm:right-[6%] md:right-[10%] w-[130px] sm:w-[170px] md:w-[220px] z-0 tpl-fade-in"
-            style={{ '--fade-x': '80px', '--fade-y': '0px' } as React.CSSProperties}
-            data-delay="300"
-          >
-            <img
-              src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png"
-              alt="3D group"
-              className="w-full h-auto"
-            />
-          </div>
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none z-0 opacity-25"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, rgba(234,211,181,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(234,211,181,0.08) 1px, transparent 1px)',
+              backgroundSize: '64px 64px',
+            }}
+          />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(255,75,43,0.10),transparent_60%)] pointer-events-none z-0" />
 
-          <div className="flex flex-col items-center gap-16 sm:gap-20 md:gap-24 max-w-[896px] w-full relative z-10">
-            <div className="flex flex-col items-center gap-10 sm:gap-14 md:gap-16 w-full">
-              <div className="tpl-fade-in w-full" style={{ '--fade-y': '40px' } as React.CSSProperties} data-delay="0">
-                <h2 className="hero-heading font-black uppercase leading-[0.85] tracking-[-0.02em] text-center w-full text-[clamp(3rem,12vw,160px)]">
+          <div className="flex flex-col items-center gap-12 sm:gap-16 max-w-[1120px] w-full relative z-10">
+            <div className="flex flex-col items-center gap-6 sm:gap-8 w-full text-center">
+              <div className="tpl-fade-in" style={{ '--fade-y': '20px' } as React.CSSProperties} data-delay="0">
+                <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#FF4B2B] px-3.5 py-1.5 rounded-full border border-[#FF4B2B]/30 bg-[#FF4B2B]/10">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF4B2B]" />
+                  Engineering Philosophy
+                </span>
+              </div>
+
+              <div className="tpl-fade-in w-full" style={{ '--fade-y': '40px' } as React.CSSProperties} data-delay="50">
+                <h2 className="hero-heading font-black uppercase leading-[0.85] tracking-[-0.02em] text-center w-full text-[clamp(3rem,11vw,144px)]">
                   About me
                 </h2>
               </div>
@@ -356,7 +328,7 @@ export function App() {
               {/* Scroll-Scrubbed Character Opacity Reveal (word-grouped so words never break mid-word) */}
               <p
                 ref={aboutTextRef}
-                className="text-[#F5F2EB] font-medium text-center leading-[1.7] max-w-[620px] text-[clamp(1.05rem,2vw,1.35rem)]"
+                className="text-[#F5F2EB] font-medium text-center leading-[1.7] max-w-[680px] text-[clamp(1.05rem,2vw,1.35rem)]"
               >
                 {ABOUT_TEXT.split(' ').map((word, wIdx, arr) => (
                   <React.Fragment key={wIdx}>
@@ -379,9 +351,77 @@ export function App() {
               </p>
             </div>
 
-            <div className="tpl-fade-in" style={{ '--fade-y': '20px' } as React.CSSProperties} data-delay="300">
+            {/* 3 Cohesive Editorial Pillar Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 w-full">
+              <div
+                className="tpl-fade-in rounded-2xl border border-[#EAD3B5]/15 bg-[#121316]/90 p-6 flex flex-col justify-between gap-4 hover:border-[#FF4B2B]/50 transition-colors"
+                style={{ '--fade-y': '24px' } as React.CSSProperties}
+                data-delay="120"
+              >
+                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[#EAD3B5]/65">
+                  <span>01 · EXPERIENCE</span>
+                  <span className="text-[#FF4B2B]">PRODUCTION</span>
+                </div>
+                <div>
+                  <h3 className="text-lg sm:text-xl font-bold text-[#F5F2EB] tracking-tight">
+                    The AI Signal &amp; One Atlas
+                  </h3>
+                  <p className="mt-2 text-sm text-[#EAD3B5]/75 leading-relaxed">
+                    AsyncIO + Crawl4AI pipelines ingesting 600+ sources and dual-LLM Groq/Gemini extraction at 99.4% schema accuracy.
+                  </p>
+                </div>
+              </div>
+
+              <div
+                className="tpl-fade-in rounded-2xl border border-[#EAD3B5]/15 bg-[#121316]/90 p-6 flex flex-col justify-between gap-4 hover:border-[#FF4B2B]/50 transition-colors"
+                style={{ '--fade-y': '24px' } as React.CSSProperties}
+                data-delay="180"
+              >
+                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[#EAD3B5]/65">
+                  <span>02 · OPEN SOURCE</span>
+                  <span className="text-[#FF4B2B]">PYPI v3.0.1</span>
+                </div>
+                <div>
+                  <h3 className="text-lg sm:text-xl font-bold text-[#F5F2EB] tracking-tight">
+                    codegraph-engine &amp; Orriv.
+                  </h3>
+                  <p className="mt-2 text-sm text-[#EAD3B5]/75 leading-relaxed">
+                    Deterministic Python AST + MCP symbol graph (&lt; 4.2ms queries) and in-browser AI app builder on Cloudflare Workers.
+                  </p>
+                </div>
+              </div>
+
+              <div
+                className="tpl-fade-in rounded-2xl border border-[#EAD3B5]/15 bg-[#121316]/90 p-6 flex flex-col justify-between gap-4 hover:border-[#FF4B2B]/50 transition-colors"
+                style={{ '--fade-y': '24px' } as React.CSSProperties}
+                data-delay="240"
+              >
+                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[#EAD3B5]/65">
+                  <span>03 · ACADEMIC</span>
+                  <span className="text-[#FF4B2B]">{EDUCATION_DATA.cgpa} CGPA</span>
+                </div>
+                <div>
+                  <h3 className="text-lg sm:text-xl font-bold text-[#F5F2EB] tracking-tight">
+                    {EDUCATION_DATA.institution}
+                  </h3>
+                  <p className="mt-2 text-sm text-[#EAD3B5]/75 leading-relaxed">
+                    {EDUCATION_DATA.degree} ({EDUCATION_DATA.period}). Focus on ML, algorithms, and compiler-backed tooling.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="tpl-fade-in flex flex-wrap items-center justify-center gap-4" style={{ '--fade-y': '20px' } as React.CSSProperties} data-delay="300">
               <a href="#contact" className="contact-btn">
                 Contact Me
+              </a>
+              <a
+                href={PERSONAL_INFO.resumePdf}
+                download="Mohan_Sri_Raghuram_Resume.pdf"
+                className="inline-flex items-center gap-2 rounded-full border border-[#EAD3B5]/35 px-6 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-[#F5F2EB] hover:border-[#FF4B2B] hover:text-[#FF4B2B] transition-colors"
+              >
+                <FileDown className="w-4 h-4" />
+                <span>Resume PDF</span>
               </a>
             </div>
           </div>
