@@ -5,6 +5,9 @@ import { PedigreeSphere3D } from '../3d/PedigreeSphere3D';
 import { FileDown, GraduationCap, Award } from 'lucide-react';
 import { Magnetic } from '../Magnetic';
 import { sound } from '../../utils/sound';
+import { BorderBeam } from '../magicui/BorderBeam';
+import { NumberTicker } from '../magicui/NumberTicker';
+import { ShimmerButton } from '../magicui/ShimmerButton';
 
 export const Experience: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -69,6 +72,7 @@ export const Experience: React.FC = () => {
           >
             {/* Top Accent Gradient Line */}
             <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#790d16] via-[#aec4d4] to-[#e5d3af]" />
+            <BorderBeam size={130} duration={10} colorFrom="#790d16" colorTo="#c4a47c" borderWidth={2} />
 
             <div>
               {/* Institution Header Bar */}
@@ -114,7 +118,7 @@ export const Experience: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-xs text-[#555555] font-bold">CUMULATIVE CGPA:</span>
                   <span className="font-mono text-sm sm:text-base font-black text-white bg-[#790d16] px-3 py-0.5 rounded-lg shadow-xs">
-                    {EDUCATION_DATA.cgpa} / 10.0
+                    <NumberTicker value={8.21} decimalPlaces={2} className="text-white" /> / 10.0
                   </span>
                 </div>
               </motion.div>
@@ -174,17 +178,18 @@ export const Experience: React.FC = () => {
                 </p>
               </div>
 
-              <Magnetic strength={0.25}>
-                <a
+              <Magnetic strength={0.25} className="w-full">
+                <ShimmerButton
                   href={PERSONAL_INFO.resumePdf}
                   download="Mohan_Sri_Raghuram_resume.pdf"
                   onClick={() => sound.click()}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#790d16] hover:bg-[#5c0910] text-white font-mono text-xs font-black tracking-wider hover:scale-[1.02] active:scale-95 transition-all shadow-md cursor-pointer"
-                  data-cursor-text="DOWNLOAD"
+                  background="#790d16"
+                  shimmerColor="#e5d3af"
+                  className="w-full px-5 py-2.5 font-mono text-xs font-black tracking-wider shadow-md"
                 >
                   <FileDown className="w-4 h-4 stroke-[2.5]" />
                   <span>DOWNLOAD VERIFIED RESUME (PDF)</span>
-                </a>
+                </ShimmerButton>
               </Magnetic>
             </div>
           </motion.div>

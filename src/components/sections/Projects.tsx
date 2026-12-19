@@ -6,6 +6,8 @@ import { Globe, ArrowUpRight, GitFork, Check, AlertCircle, CheckCircle2 } from '
 import { GithubIcon } from '../Icons';
 import { Magnetic } from '../Magnetic';
 import { sound } from '../../utils/sound';
+import { BorderBeam } from '../magicui/BorderBeam';
+import { ShimmerButton } from '../magicui/ShimmerButton';
 
 export const Projects: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -143,8 +145,9 @@ export const Projects: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="p-4 sm:p-5 rounded-2xl bg-white/70 backdrop-blur-xl border-2 border-[#e5d3af] hover:border-[#790d16] shadow-[0_10px_30px_rgba(121,13,22,0.05)] flex flex-col justify-between h-full transition-colors duration-300"
+                className="relative overflow-hidden p-4 sm:p-5 rounded-2xl bg-white/70 backdrop-blur-xl border-2 border-[#e5d3af] hover:border-[#790d16] shadow-[0_10px_30px_rgba(121,13,22,0.05)] flex flex-col justify-between h-full transition-colors duration-300"
               >
+                <BorderBeam size={130} duration={9} colorFrom="#790d16" colorTo="#c4a47c" borderWidth={2} />
                 <div>
                   {/* Meta Badges */}
                   <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
@@ -211,17 +214,19 @@ export const Projects: React.FC = () => {
                 <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#e5d3af]/60">
                   {activeProject.links.liveDemo && (
                     <Magnetic strength={0.25}>
-                      <a
+                      <ShimmerButton
                         href={activeProject.links.liveDemo}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => sound.click()}
-                        className="px-4 py-2 rounded-full font-mono text-xs font-black tracking-wider transition-all flex items-center gap-1.5 bg-[#790d16] text-[#ffffff] hover:bg-[#5c0910] hover:scale-105 active:scale-95 shadow-md cursor-pointer"
+                        background="#790d16"
+                        shimmerColor="#e5d3af"
+                        className="px-4 py-2 font-mono text-xs font-black tracking-wider shadow-md"
                       >
                         <Globe className="w-3.5 h-3.5 text-white" />
                         <span>{activeProject.id === 'codegraph-mcp' ? 'VIEW ON PYPI REGISTRY' : 'LAUNCH LIVE DEMO'}</span>
                         <ArrowUpRight className="w-3.5 h-3.5 text-white" />
-                      </a>
+                      </ShimmerButton>
                     </Magnetic>
                   )}
 
@@ -258,8 +263,9 @@ export const Projects: React.FC = () => {
           {/* Right Column (5 Cols): Authentic 3D Rotating Core Console with Live 3D Scroll Physics */}
           <motion.div
             style={{ y: rightColY }}
-            className="lg:col-span-5 p-3.5 sm:p-4 rounded-2xl bg-white/70 backdrop-blur-xl border-2 border-[#e5d3af] hover:border-[#790d16] shadow-[0_10px_30px_rgba(121,13,22,0.05)] flex flex-col justify-between h-full transition-colors duration-300"
+            className="relative overflow-hidden lg:col-span-5 p-3.5 sm:p-4 rounded-2xl bg-white/70 backdrop-blur-xl border-2 border-[#e5d3af] hover:border-[#790d16] shadow-[0_10px_30px_rgba(121,13,22,0.05)] flex flex-col justify-between h-full transition-colors duration-300"
           >
+            <BorderBeam size={110} duration={11} delay={3} colorFrom="#aec4d4" colorTo="#790d16" borderWidth={2} />
             {/* Console Header */}
             <div className="flex items-center justify-between pb-2 mb-1 border-b border-[#e5d3af]/70">
               <div className="flex items-center gap-1.5">

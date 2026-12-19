@@ -3,6 +3,8 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { SKILL_CATEGORIES } from '../../data/portfolioData';
 import { Cpu, Server, Database, Wrench, Sparkles } from 'lucide-react';
 import { sound } from '../../utils/sound';
+import { BorderBeam } from '../magicui/BorderBeam';
+import { NumberTicker } from '../magicui/NumberTicker';
 
 export const Skills: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -96,7 +98,9 @@ export const Skills: React.FC = () => {
                   transition={{ type: 'spring', stiffness: 500, damping: 35 }}
                 />
               )}
-              <span className="relative z-10">ALL TECHNOLOGIES (25)</span>
+              <span className="relative z-10">
+                ALL TECHNOLOGIES (<NumberTicker value={25} className={filterMode === 'all' ? 'text-white' : 'text-black'} />)
+              </span>
             </button>
 
             <button
@@ -116,7 +120,9 @@ export const Skills: React.FC = () => {
                 />
               )}
               <Sparkles className={`w-3 h-3 relative z-10 ${filterMode === 'core' ? 'text-[#e5d3af]' : 'text-[#c4a47c]'}`} />
-              <span className="relative z-10">CORE ARCHITECTURES (13)</span>
+              <span className="relative z-10">
+                CORE ARCHITECTURES (<NumberTicker value={13} className={filterMode === 'core' ? 'text-white' : 'text-black'} />)
+              </span>
             </button>
           </div>
         </motion.div>
@@ -176,6 +182,9 @@ export const Skills: React.FC = () => {
 
                 {/* Top Subtle Gradient Accent Rail */}
                 <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#790d16] via-[#aec4d4] to-[#e5d3af]" />
+                {idx === 0 && (
+                  <BorderBeam size={110} duration={9} colorFrom="#790d16" colorTo="#c4a47c" borderWidth={2} />
+                )}
 
                 <div>
                   {/* Module Header Bar */}

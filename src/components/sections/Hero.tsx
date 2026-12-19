@@ -4,6 +4,9 @@ import { PERSONAL_INFO } from '../../data/portfolioData';
 import { ArrowDown, ArrowUpRight, Terminal, Copy, Check } from 'lucide-react';
 import { Magnetic } from '../Magnetic';
 import { sound } from '../../utils/sound';
+import { ShimmerButton } from '../magicui/ShimmerButton';
+import { AnimatedShinyText } from '../magicui/AnimatedShinyText';
+import { BlurText } from '../reactbits/BlurText';
 
 interface HeroProps {
   onCopyPip: () => void;
@@ -50,9 +53,9 @@ export const Hero: React.FC<HeroProps> = ({ onCopyPip, pipCopied }) => {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-600 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
           </span>
-          <span className="font-mono text-[11px] text-black tracking-wider uppercase font-extrabold">
+          <AnimatedShinyText className="font-mono text-[11px] tracking-wider uppercase font-extrabold">
             AVAILABLE FOR MISSIONS
-          </span>
+          </AnimatedShinyText>
           <span className="text-[#c4a47c] font-black">·</span>
           <span className="font-mono text-[11px] text-[#790d16] tracking-wider uppercase font-black">
             AI SYSTEMS ARCHITECT
@@ -73,9 +76,9 @@ export const Hero: React.FC<HeroProps> = ({ onCopyPip, pipCopied }) => {
             className="flex flex-col items-center justify-center text-center"
           >
             <h1 className="font-syne text-5xl sm:text-7xl md:text-8xl lg:text-[7.4rem] font-black tracking-tight uppercase leading-[0.91]">
-              <span className="text-black drop-shadow-xs block">FROM IDEA</span>
+              <BlurText text="FROM IDEA" delay={65} className="text-black drop-shadow-xs block" />
               <span className="inline-block relative text-[#790d16] mt-1 sm:mt-2">
-                TO IMPACT.
+                <BlurText text="TO IMPACT." delay={75} className="text-[#790d16]" />
                 {/* Precision Editorial Accent Rail */}
                 <motion.span
                   initial={{ width: 0 }}
@@ -133,16 +136,19 @@ export const Hero: React.FC<HeroProps> = ({ onCopyPip, pipCopied }) => {
           transition={{ duration: 0.7, delay: 0.45 }}
           className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-4 sm:mb-6"
         >
-          {/* Primary CTA: Deep Burgundy with White Text */}
+          {/* Primary CTA: Magic UI ShimmerButton in Deep Burgundy */}
           <Magnetic strength={0.3}>
-            <a
+            <ShimmerButton
               href="#expertise"
               onClick={() => sound.click()}
-              className="px-7 sm:px-8 py-3.5 rounded-full font-mono text-xs sm:text-sm font-black tracking-wider bg-[#790d16] text-[#ffffff] hover:bg-[#5c0910] transition-all flex items-center gap-2.5 shadow-[0_8px_24px_rgba(121,13,22,0.25)] hover:scale-105 active:scale-95 cursor-pointer"
+              background="#790d16"
+              shimmerColor="#e5d3af"
+              shimmerDuration="2.6s"
+              className="px-7 sm:px-8 py-3.5 font-mono text-xs sm:text-sm font-black tracking-wider shadow-[0_8px_24px_rgba(121,13,22,0.25)]"
             >
               <span>EXPLORE WORK</span>
               <ArrowDown className="w-4 h-4 text-[#ffffff] stroke-[2.5]" />
-            </a>
+            </ShimmerButton>
           </Magnetic>
 
           {/* Secondary CTA: Soft Slate Blue with Solid Black Text */}

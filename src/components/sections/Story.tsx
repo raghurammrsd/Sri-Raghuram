@@ -2,6 +2,8 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight, Cpu, Zap, GitBranch } from 'lucide-react';
 import { sound } from '../../utils/sound';
+import { SpotlightCard } from '../reactbits/SpotlightCard';
+import { BorderBeam } from '../magicui/BorderBeam';
 
 export const Story: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -92,40 +94,45 @@ export const Story: React.FC = () => {
                 key={item.number}
                 whileHover={{ y: -6, transition: { duration: 0.2 } }}
                 onMouseEnter={() => sound.hover()}
-                className="p-5 sm:p-6 rounded-2xl bg-white/70 backdrop-blur-xl border-2 border-[#e5d3af] hover:border-[#790d16] transition-all duration-300 flex flex-col justify-between shadow-[0_8px_24px_rgba(121,13,22,0.05)] relative group overflow-hidden"
+                className="h-full"
               >
-                {/* Dynamic Top Progress Accent Bar */}
-                <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#790d16] via-[#aec4d4] to-[#e5d3af]" />
+                <SpotlightCard
+                  spotlightColor="rgba(121, 13, 22, 0.09)"
+                  className="h-full p-5 sm:p-6 rounded-2xl bg-white/70 backdrop-blur-xl border-2 border-[#e5d3af] hover:border-[#790d16] transition-all duration-300 shadow-[0_8px_24px_rgba(121,13,22,0.05)] relative group overflow-hidden"
+                >
+                  {idx === 0 && (
+                    <BorderBeam size={110} duration={8} colorFrom="#790d16" colorTo="#c4a47c" borderWidth={2} />
+                  )}
+                  {/* Dynamic Top Progress Accent Bar */}
+                  <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#790d16] via-[#aec4d4] to-[#e5d3af]" />
 
-                {/* Subtle Card Glare on Hover */}
-                <div className="absolute inset-0 bg-gradient-to-b from-[#790d16]/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-2xl font-black text-[#790d16] group-hover:scale-105 transition-transform">
-                      {item.number}
-                    </span>
-                    <div className="w-8 h-8 rounded-lg bg-[#e5d3af]/30 border border-[#e5d3af] flex items-center justify-center text-[#790d16] group-hover:bg-[#790d16] group-hover:text-white transition-all shadow-sm">
-                      <Icon className="w-4 h-4" />
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="font-mono text-2xl font-black text-[#790d16] group-hover:scale-105 transition-transform">
+                        {item.number}
+                      </span>
+                      <div className="w-8 h-8 rounded-lg bg-[#e5d3af]/30 border border-[#e5d3af] flex items-center justify-center text-[#790d16] group-hover:bg-[#790d16] group-hover:text-white transition-all shadow-sm">
+                        <Icon className="w-4 h-4" />
+                      </div>
                     </div>
+
+                    {/* Solid High-Contrast Title */}
+                    <h3 className="font-syne text-lg sm:text-xl font-extrabold text-black group-hover:text-[#790d16] transition-colors tracking-tight mb-2.5">
+                      {item.title}
+                    </h3>
+
+                    {/* Clean Readable Description */}
+                    <p className="font-sans text-xs sm:text-sm text-[#333333] leading-relaxed font-normal">
+                      {item.description}
+                    </p>
                   </div>
 
-                  {/* Solid High-Contrast Title */}
-                  <h3 className="font-syne text-lg sm:text-xl font-extrabold text-black group-hover:text-[#790d16] transition-colors tracking-tight mb-2.5">
-                    {item.title}
-                  </h3>
-
-                  {/* Clean Readable Description */}
-                  <p className="font-sans text-xs sm:text-sm text-[#333333] leading-relaxed font-normal">
-                    {item.description}
-                  </p>
-                </div>
-
-                {/* Metric Footer */}
-                <div className="pt-4 border-t border-[#e5d3af]/80 mt-5 flex items-center justify-between font-mono text-[11px] text-black font-bold">
-                  <span className="tracking-wider text-[#555555]">{item.metric}</span>
-                  <ArrowUpRight className="w-4 h-4 text-[#790d16] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                </div>
+                  {/* Metric Footer */}
+                  <div className="pt-4 border-t border-[#e5d3af]/80 mt-5 flex items-center justify-between font-mono text-[11px] text-black font-bold">
+                    <span className="tracking-wider text-[#555555]">{item.metric}</span>
+                    <ArrowUpRight className="w-4 h-4 text-[#790d16] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                  </div>
+                </SpotlightCard>
               </motion.div>
             );
           })}
