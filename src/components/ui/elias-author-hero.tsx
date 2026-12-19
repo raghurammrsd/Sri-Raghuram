@@ -2082,8 +2082,8 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   content: '';
   display: block;
   width: 64cqw;
-  height: 60cqw;
-  margin: 3cqw 0 0 auto;
+  height: 66cqw;
+  margin: 6cqw 0 0 auto;
   border-radius: 10px 10px 0 0;
   background: var(--color-ea-paper);
 }
@@ -2091,9 +2091,9 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 .ea-portrait {
   position: absolute;
   z-index: 1;
-  top: 9cqw;
-  left: -3cqw;
-  height: calc(100% - 9cqw);
+  top: 22cqw;
+  left: 2cqw;
+  height: calc(100% - 22cqw);
   width: auto;
   max-width: none;
 }

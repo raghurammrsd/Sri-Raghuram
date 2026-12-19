@@ -400,8 +400,106 @@ export function ProjectsBook() {
     ? '00 · Contents'
     : `${currentProject?.number} · ${currentProject?.title}`;
 
+  const mobileIndex = Math.max(0, spread);
+  const mobileProject = mobileIndex >= 1 ? BOOK_PROJECTS[mobileIndex - 1] : null;
+
   return (
-    <div ref={runwayRef} className="relative w-full h-[300svh] md:h-[360svh]">
+    <>
+      {/* ===== MOBILE EDITION (< 768px): Native tap/swipe-friendly card, no scroll-trap ===== */}
+      <div
+        className="md:hidden w-full bg-[#101014] text-[#F4EEE2] px-4 py-14 flex flex-col gap-5"
+        style={{
+          fontFamily: "'Figtree', -apple-system, BlinkMacSystemFont, sans-serif",
+          backgroundImage:
+            'radial-gradient(ellipse 90% 60% at 50% 30%, #20222a 0%, #121318 60%, #0b0b0e 100%)',
+        }}
+      >
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#FF4B2B] block mb-1">
+              Selected Works · 2026
+            </span>
+            <h2
+              className="text-3xl font-normal tracking-[-0.03em] text-[#F5F2EB]"
+              style={{ fontFamily: "'Literata', Georgia, serif" }}
+            >
+              Projects<span className="text-[#FF4B2B]">.</span>
+            </h2>
+          </div>
+          <span className="font-mono text-[11px] text-[#EAD3B5]/70">
+            {mobileIndex === 0 ? 'Index' : `${mobileProject?.number} / 0${BOOK_PROJECTS.length}`}
+          </span>
+        </div>
+
+        {/* Horizontal Chapter Pills */}
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+          <button
+            type="button"
+            onClick={() => triggerSpreadChange(0)}
+            className={`shrink-0 px-3 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-[0.12em] border transition-colors ${
+              mobileIndex === 0
+                ? 'bg-[#FF4B2B] text-[#0C0C0C] border-[#FF4B2B] font-bold'
+                : 'border-[#F4EEE2]/20 text-[#F4EEE2]/75'
+            }`}
+          >
+            Index
+          </button>
+          {BOOK_PROJECTS.map((proj, idx) => (
+            <button
+              key={proj.id}
+              type="button"
+              onClick={() => triggerSpreadChange(idx + 1)}
+              className={`shrink-0 px-3 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-[0.12em] border transition-colors ${
+                mobileIndex === idx + 1
+                  ? 'bg-[#FF4B2B] text-[#0C0C0C] border-[#FF4B2B] font-bold'
+                  : 'border-[#F4EEE2]/20 text-[#F4EEE2]/75'
+              }`}
+            >
+              {proj.number} · {proj.title.split(' ')[0]}
+            </button>
+          ))}
+        </div>
+
+        {/* Mobile Active Spread Card */}
+        <div className="rounded-xl overflow-hidden border border-[#2a2b24]/40 shadow-2xl">
+          <BookLeaf
+            spreadIndex={mobileIndex}
+            side="left"
+            onSelectChapter={(target) => triggerSpreadChange(target)}
+          />
+          <div className="border-t border-[#23231F]/15">
+            <BookLeaf spreadIndex={mobileIndex} side="right" />
+          </div>
+        </div>
+
+        {/* Mobile Prev / Next Bar */}
+        <div className="flex items-center justify-between pt-1">
+          <button
+            type="button"
+            onClick={() => triggerSpreadChange(Math.max(0, mobileIndex - 1))}
+            disabled={mobileIndex <= 0}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#F4EEE2]/25 font-mono text-[11px] uppercase tracking-[0.1em] text-[#F4EEE2] disabled:opacity-30"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Prev</span>
+          </button>
+          <span className="font-mono text-[11px] text-[#EAD3B5] truncate max-w-[150px]">
+            {mobileIndex === 0 ? '00 · Contents' : `${mobileProject?.number} · ${mobileProject?.title}`}
+          </span>
+          <button
+            type="button"
+            onClick={() => triggerSpreadChange(Math.min(maxSpread, mobileIndex + 1))}
+            disabled={mobileIndex >= maxSpread}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#F4EEE2]/25 font-mono text-[11px] uppercase tracking-[0.1em] text-[#F4EEE2] disabled:opacity-30"
+          >
+            <span>Next</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </div>
+
+      {/* ===== DESKTOP EDITION (md+): 3D Scroll-to-Open & Flip Book ===== */}
+      <div ref={runwayRef} className="hidden md:block relative w-full h-[360svh]">
       <div
         tabIndex={0}
         onKeyDown={(e) => {
@@ -685,5 +783,6 @@ export function ProjectsBook() {
         </footer>
       </div>
     </div>
+    </>
   );
 }
