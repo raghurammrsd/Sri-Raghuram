@@ -309,6 +309,7 @@ export function App() {
               src="/ai-neural.jpg"
               alt="AI neural core 3D object"
               className="w-full h-auto mix-blend-lighten rounded-full"
+              style={{ filter: 'hue-rotate(190deg) saturate(1.35)' }}
             />
           </div>
           <div
@@ -320,6 +321,7 @@ export function App() {
               src="/ai-graph.jpg"
               alt="AI knowledge graph 3D object"
               className="w-full h-auto mix-blend-lighten rounded-full"
+              style={{ filter: 'hue-rotate(125deg) saturate(1.3)' }}
             />
           </div>
           <div
@@ -331,6 +333,7 @@ export function App() {
               src="/ai-chip.jpg"
               alt="AI microchip processor 3D object"
               className="w-full h-auto mix-blend-lighten rounded-2xl"
+              style={{ filter: 'hue-rotate(275deg) saturate(1.35)' }}
             />
           </div>
           <div
@@ -342,6 +345,7 @@ export function App() {
               src="/ai-prism.jpg"
               alt="AI code prism 3D object"
               className="w-full h-auto mix-blend-lighten rounded-2xl"
+              style={{ filter: 'saturate(1.15)' }}
             />
           </div>
 
