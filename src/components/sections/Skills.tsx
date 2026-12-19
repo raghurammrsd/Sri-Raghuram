@@ -5,6 +5,7 @@ import { Cpu, Server, Database, Wrench, Sparkles } from 'lucide-react';
 import { sound } from '../../utils/sound';
 import { BorderBeam } from '../magicui/BorderBeam';
 import { NumberTicker } from '../magicui/NumberTicker';
+import { DecryptedText } from '../reactbits/DecryptedText';
 
 export const Skills: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -63,7 +64,7 @@ export const Skills: React.FC = () => {
             <div className="flex items-center gap-2 mb-1">
               <span className="font-mono text-[10.5px] font-bold tracking-widest text-[#790d16] bg-[#790d16]/10 border border-[#790d16]/30 px-2.5 py-0.5 rounded-full flex items-center gap-1.5 shadow-xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#790d16] animate-ping" />
-                04 · TECHNICAL ARSENAL
+                <DecryptedText text="04 · TECHNICAL ARSENAL" />
               </span>
               <span className="font-mono text-[10.5px] tracking-wider text-[#555555] uppercase font-bold">
                 PRODUCTION RUNTIMES & ARCHITECTURES

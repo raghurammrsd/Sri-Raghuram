@@ -7,6 +7,9 @@ import { sound } from '../../utils/sound';
 import { ShimmerButton } from '../magicui/ShimmerButton';
 import { AnimatedShinyText } from '../magicui/AnimatedShinyText';
 import { BlurText } from '../reactbits/BlurText';
+import { DotPattern } from '../magicui/DotPattern';
+import { Marquee } from '../magicui/Marquee';
+import { DecryptedText } from '../reactbits/DecryptedText';
 
 interface HeroProps {
   onCopyPip: () => void;
@@ -36,6 +39,13 @@ export const Hero: React.FC<HeroProps> = ({ onCopyPip, pipCopied }) => {
       ref={sectionRef}
       className="relative min-h-screen flex flex-col justify-between pt-20 sm:pt-24 lg:pt-28 pb-6 sm:pb-8 border-b-2 border-[#e5d3af]/60 bg-transparent overflow-hidden"
     >
+      {/* Architectural Dot Matrix Backdrop */}
+      <DotPattern
+        width={24}
+        height={24}
+        cr={1.15}
+        className="opacity-75 [mask-image:radial-gradient(640px_circle_at_center,white,transparent)]"
+      />
       {/* Clean atmospheric depth */}
       <div className="absolute top-1/2 -left-12 -translate-y-1/2 w-[500px] h-[500px] bg-[#966b44]/10 rounded-full blur-[160px] pointer-events-none" />
       <div className="absolute top-1/2 -right-12 -translate-y-1/2 w-[500px] h-[500px] bg-[#966b44]/10 rounded-full blur-[160px] pointer-events-none" />
@@ -166,7 +176,9 @@ export const Hero: React.FC<HeroProps> = ({ onCopyPip, pipCopied }) => {
           {/* Quick Pip Install Snippet: Frosted Glass Capsule */}
           <div className="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-white/80 backdrop-blur-xl border-2 border-[#e5d3af] hover:border-[#790d16] text-xs font-mono shadow-xs transition-colors">
             <Terminal className="w-4 h-4 text-[#790d16]" />
-            <code className="text-black font-extrabold">pip install codegraph-engine</code>
+            <code className="text-black font-extrabold">
+              <DecryptedText text="pip install codegraph-engine" animateOn="hover" speed={25} maxIterations={8} />
+            </code>
             <button
               onClick={() => {
                 sound.click();
@@ -179,6 +191,34 @@ export const Hero: React.FC<HeroProps> = ({ onCopyPip, pipCopied }) => {
             </button>
           </div>
         </motion.div>
+      </div>
+
+      {/* Magic UI Capabilities Marquee Ribbon */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 mb-2">
+        <div className="rounded-full bg-white/55 backdrop-blur-md border border-[#e5d3af]/80 py-1 px-2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+          <Marquee duration="30s" pauseOnHover className="py-0.5">
+            {[
+              { label: 'PYTHON AST', value: '< 4.2ms' },
+              { label: 'ASYNCIO PIPELINES', value: '600+ SOURCES' },
+              { label: 'CODEGRAPH MCP', value: 'PYPI v3.0.1' },
+              { label: 'FASTAPI + PYDANTIC V2', value: 'ZERO DRIFT' },
+              { label: 'GROQ + GEMINI', value: '99.4% SCHEMA' },
+              { label: 'POSTGRESQL', value: 'ACID LEDGER' },
+              { label: 'CRAWL4AI', value: '64 COROUTINES' },
+              { label: 'DUNDOO', value: 'SPATIAL VOICE AI' },
+            ].map((item) => (
+              <div
+                key={item.label}
+                className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-[#e5d3af] font-mono text-[10px] shadow-2xs"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#790d16]" />
+                <span className="font-extrabold text-black tracking-wider">{item.label}</span>
+                <span className="text-[#c4a47c] font-black">·</span>
+                <span className="font-black text-[#790d16]">{item.value}</span>
+              </div>
+            ))}
+          </Marquee>
+        </div>
       </div>
 
       {/* Bottom Bar - Clean & Professional */}

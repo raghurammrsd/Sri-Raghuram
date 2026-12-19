@@ -18,24 +18,24 @@ interface BorderBeamProps {
 
 /**
  * Magic UI BorderBeam adapted for Tailwind v3 + Framer Motion.
- * Renders a smooth luminous beam gliding along the container border.
+ * Uses -inset-[2px] so the beam traces directly along border-2 containers.
  */
 export const BorderBeam: React.FC<BorderBeamProps> = ({
   className,
-  size = 110,
+  size = 160,
   delay = 0,
-  duration = 7,
+  duration = 6,
   colorFrom = '#790d16',
   colorTo = '#c4a47c',
   transition,
   style,
   reverse = false,
   initialOffset = 0,
-  borderWidth = 2,
+  borderWidth = 2.5,
 }) => {
   return (
     <div
-      className="pointer-events-none absolute inset-0 rounded-[inherit]"
+      className="pointer-events-none absolute -inset-[2px] rounded-[inherit] z-20"
       style={{
         padding: `${borderWidth}px`,
         WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',

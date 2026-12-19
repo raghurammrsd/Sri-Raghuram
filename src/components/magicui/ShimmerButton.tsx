@@ -18,12 +18,12 @@ export interface ShimmerButtonProps {
 }
 
 /**
- * Magic UI ShimmerButton adapted for Tailwind v3 and supporting both <button> and <a>.
+ * Magic UI ShimmerButton adapted for Tailwind v3 with crisp 2px perimeter sweep.
  */
 export const ShimmerButton: React.FC<ShimmerButtonProps> = ({
-  shimmerColor = '#e5d3af',
-  shimmerSize = '0.08em',
-  shimmerDuration = '2.8s',
+  shimmerColor = '#f5efe1',
+  shimmerSize = '2px',
+  shimmerDuration = '2.4s',
   borderRadius = '9999px',
   background = '#790d16',
   className,
@@ -55,7 +55,7 @@ export const ShimmerButton: React.FC<ShimmerButtonProps> = ({
         style={{ borderRadius }}
       >
         <span
-          className="animate-spin-around absolute -inset-[100%] block"
+          className="animate-spin-around absolute -inset-[120%] block"
           style={{
             background: `conic-gradient(from calc(270deg - 45deg), transparent 0, ${shimmerColor} 90deg, transparent 90deg)`,
           }}
@@ -76,7 +76,7 @@ export const ShimmerButton: React.FC<ShimmerButtonProps> = ({
       {/* Subtle Glass Highlight */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 shadow-[inset_0_-6px_10px_rgba(255,255,255,0.16)] group-hover:shadow-[inset_0_-6px_14px_rgba(255,255,255,0.28)] transition-all duration-300"
+        className="pointer-events-none absolute inset-0 shadow-[inset_0_-6px_12px_rgba(255,255,255,0.18)] group-hover:shadow-[inset_0_-6px_16px_rgba(255,255,255,0.3)] transition-all duration-300"
         style={{ borderRadius }}
       />
 
@@ -88,7 +88,7 @@ export const ShimmerButton: React.FC<ShimmerButtonProps> = ({
   );
 
   const sharedClasses = cn(
-    'group relative z-0 inline-flex cursor-pointer items-center justify-center overflow-hidden border border-[#790d16]/30 whitespace-nowrap text-white transform-gpu transition-all duration-300 hover:scale-[1.03] active:scale-95',
+    'group relative z-0 inline-flex cursor-pointer items-center justify-center overflow-hidden border border-[#790d16]/40 whitespace-nowrap text-white transform-gpu transition-all duration-300 hover:scale-[1.03] active:scale-95',
     className
   );
 

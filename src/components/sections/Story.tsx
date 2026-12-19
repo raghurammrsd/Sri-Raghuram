@@ -4,6 +4,7 @@ import { ArrowUpRight, Cpu, Zap, GitBranch } from 'lucide-react';
 import { sound } from '../../utils/sound';
 import { SpotlightCard } from '../reactbits/SpotlightCard';
 import { BorderBeam } from '../magicui/BorderBeam';
+import { DecryptedText } from '../reactbits/DecryptedText';
 
 export const Story: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -60,7 +61,7 @@ export const Story: React.FC = () => {
           <div className="flex items-center gap-2.5 mb-2.5">
             <span className="font-mono text-[11px] font-bold tracking-widest text-[#790d16] bg-[#790d16]/10 border border-[#790d16]/30 px-3 py-0.5 rounded-full flex items-center gap-1.5 shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-[#790d16] animate-ping" />
-              01 · PHILOSOPHY
+              <DecryptedText text="01 · PHILOSOPHY" />
             </span>
             <span className="font-mono text-[11px] tracking-wider text-[#555555] uppercase font-bold">
               ENGINEERING THESIS

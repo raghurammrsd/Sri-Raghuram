@@ -8,6 +8,7 @@ import { sound } from '../../utils/sound';
 import confetti from 'canvas-confetti';
 import { ShimmerButton } from '../magicui/ShimmerButton';
 import { SpotlightCard } from '../reactbits/SpotlightCard';
+import { DecryptedText } from '../reactbits/DecryptedText';
 
 interface ContactProps {
   onCopyEmail: () => void;
@@ -51,7 +52,7 @@ export const Contact: React.FC<ContactProps> = ({ onCopyEmail, copied }) => {
         <div>
           <div className="inline-flex items-center gap-2 font-mono text-[10.5px] font-bold tracking-widest text-[#790d16] bg-[#790d16]/10 border border-[#790d16]/30 px-3 py-1 rounded-full shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-[#790d16] animate-ping" />
-            <span>06 · GET IN TOUCH</span>
+            <DecryptedText text="06 · GET IN TOUCH" />
             <span>·</span>
             <span>LET'S CONNECT</span>
           </div>
