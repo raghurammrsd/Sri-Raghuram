@@ -1,8 +1,10 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { PERSONAL_INFO, EDUCATION_DATA, PROJECTS, INTERNSHIP_PROJECTS } from './data/portfolioData';
+import React, { useEffect, useRef, useState } from 'react';
+import { PERSONAL_INFO, EDUCATION_DATA } from './data/portfolioData';
 import { Toast } from './components/Toast';
-import { ArrowUpRight, Check, Copy, FileDown, Mail, Phone, Terminal } from 'lucide-react';
+import { FileDown, Mail, Phone } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './components/Icons';
+import { EliasDemo } from '@/components/ui/elias-demo';
+import { ProjectsBook } from '@/components/ui/projects-book';
 
 const ABOUT_TEXT =
   "With hands-on engineering experience at The AI Signal and One Atlas, I focus on deterministic developer tools, local-first repository intelligence, and high-concurrency data systems. Let’s build something incredible together!";
@@ -42,6 +44,7 @@ const SERVICES = [
 
 const MARQUEE_ROW_1 = [
   { tag: 'PYPI v3.0.1', title: 'CodeGraph MCP', metric: '< 4.2ms AST', detail: 'Deterministic symbol & route graph' },
+  { tag: 'CLOUDFLARE', title: 'Orriv. AI Builder', metric: 'Sucrase TSX', detail: 'In-browser compiler & WCAG studio' },
   { tag: 'ONE ATLAS', title: 'Graph-One Pipeline', metric: '600+ Sources', detail: '64 concurrent AsyncIO coroutines' },
   { tag: 'COMPILER', title: 'AI App Compiler', metric: 'Pydantic v2', detail: 'Cross-layer RBAC & DB validation' },
   { tag: 'COMMERCE', title: 'DUNDOO Platform', metric: 'Voice + Geo', detail: 'Multilingual hyperlocal search' },
@@ -65,22 +68,12 @@ export function App() {
   const marqueeRow1Ref = useRef<HTMLDivElement>(null);
   const marqueeRow2Ref = useRef<HTMLDivElement>(null);
   const aboutTextRef = useRef<HTMLParagraphElement>(null);
-  const projectsSectionRef = useRef<HTMLElement>(null);
 
   const [toastMessage, setToastMessage] = useState('');
   const [toastSub, setToastSub] = useState('');
   const [toastVisible, setToastVisible] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
   const [pipCopied, setPipCopied] = useState(false);
-
-  // Combined 5 flagship projects (4 core projects + Graph-One Internship flagship)
-  const showcaseProjects = useMemo(
-    () => [
-      ...PROJECTS,
-      INTERNSHIP_PROJECTS[0],
-    ],
-    []
-  );
 
   const showToast = (msg: string, sub?: string) => {
     setToastMessage(msg);
@@ -126,21 +119,28 @@ export function App() {
     return () => observer.disconnect();
   }, []);
 
-  // Scroll Listeners: Marquee parallax, About character reveal, Project sticky card scaling
+  // Scroll Listeners: rAF-throttled Marquee parallax, About character reveal, Project sticky card scaling
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId = 0;
+    const chars = aboutTextRef.current
+      ? Array.from(aboutTextRef.current.querySelectorAll<HTMLElement>('.char-visible'))
+      : [];
+
+    const updateOnFrame = () => {
+      rafId = 0;
+
       // 1. Marquee opposing horizontal drift
       if (marqueeSectionRef.current && marqueeRow1Ref.current && marqueeRow2Ref.current) {
         const rect = marqueeSectionRef.current.getBoundingClientRect();
         const sectionTop = window.scrollY + rect.top;
         const scrolled = window.scrollY - sectionTop + window.innerHeight;
         const offset = scrolled * 0.3;
-        marqueeRow1Ref.current.style.transform = `translateX(${offset - 200}px)`;
-        marqueeRow2Ref.current.style.transform = `translateX(${-(offset - 200)}px)`;
+        marqueeRow1Ref.current.style.transform = `translate3d(${offset - 200}px, 0, 0)`;
+        marqueeRow2Ref.current.style.transform = `translate3d(${-(offset - 200)}px, 0, 0)`;
       }
 
       // 2. About character-by-character opacity scrub
-      if (aboutTextRef.current) {
+      if (aboutTextRef.current && chars.length > 0) {
         const rect = aboutTextRef.current.getBoundingClientRect();
         const viewH = window.innerHeight;
         const start = viewH * 0.8;
@@ -149,9 +149,8 @@ export function App() {
         const scrolled = start - rect.top;
         const progress = Math.max(0, Math.min(1, scrolled / totalHeight));
 
-        const chars = aboutTextRef.current.querySelectorAll<HTMLElement>('.char-visible');
         const total = chars.length;
-        chars.forEach((charEl, i) => {
+        for (let i = 0; i < total; i++) {
           const charProgress = i / total;
           const charStart = Math.max(0, charProgress - 0.1);
           const charEnd = Math.min(1, charProgress + 0.05);
@@ -159,37 +158,24 @@ export function App() {
           if (progress <= charStart) opacity = 0.2;
           else if (progress >= charEnd) opacity = 1;
           else opacity = 0.2 + (0.8 * (progress - charStart)) / (charEnd - charStart);
-          charEl.style.opacity = String(opacity);
-        });
+          chars[i].style.opacity = opacity.toFixed(2);
+        }
       }
+    };
 
-      // 3. Project sticky cards progressive scale
-      if (projectsSectionRef.current) {
-        const rect = projectsSectionRef.current.getBoundingClientRect();
-        const sectionHeight = projectsSectionRef.current.scrollHeight;
-        const scrolled = -rect.top;
-        const denom = Math.max(1, sectionHeight - window.innerHeight);
-        const progress = Math.max(0, Math.min(1, scrolled / denom));
-
-        const totalCards = showcaseProjects.length;
-        const cards = projectsSectionRef.current.querySelectorAll<HTMLElement>('.tpl-project-card');
-        cards.forEach((card) => {
-          const index = parseInt(card.dataset.projectIndex || '0', 10);
-          const rangeStart = index / totalCards;
-          const targetScale = 1 - (totalCards - 1 - index) * 0.03;
-          let scale: number;
-          if (progress <= rangeStart) scale = 1;
-          else scale = 1 - (1 - targetScale) * ((progress - rangeStart) / (1 - rangeStart));
-          scale = Math.max(targetScale, Math.min(1, scale));
-          card.style.transform = `scale(${scale})`;
-        });
+    const handleScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateOnFrame);
       }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [showcaseProjects.length]);
+    updateOnFrame();
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   // Magnetic Portrait Listener (exact template behavior)
   useEffect(() => {
@@ -234,94 +220,8 @@ export function App() {
       `}</style>
 
       <main className="bg-[#0C0C0C] overflow-x-clip font-kanit">
-        {/* ===== HERO SECTION ===== */}
-        <section className="h-screen flex flex-col relative overflow-x-clip">
-          {/* MotionSites Background Video 1 */}
-          <video
-            src="/videos/bg-1.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover opacity-45 pointer-events-none z-0"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0C0C0C]/45 via-transparent to-[#0C0C0C] pointer-events-none z-0" />
-
-          <div className="flex flex-col flex-1 px-2.5 md:px-10 relative z-10">
-            {/* Navbar */}
-            <div className="tpl-fade-in" style={{ '--fade-y': '-20px' } as React.CSSProperties} data-delay="0">
-              <nav className="w-full flex justify-between items-center pt-6 px-6 md:pt-8 md:px-0">
-                <a href="#about" className="text-[#D7E2EA] text-sm sm:text-base md:text-[1.35rem] font-medium uppercase tracking-[0.05em] hover:opacity-70 transition-opacity">
-                  About
-                </a>
-                <a href="#services" className="text-[#D7E2EA] text-sm sm:text-base md:text-[1.35rem] font-medium uppercase tracking-[0.05em] hover:opacity-70 transition-opacity">
-                  Services
-                </a>
-                <a href="#projects" className="text-[#D7E2EA] text-sm sm:text-base md:text-[1.35rem] font-medium uppercase tracking-[0.05em] hover:opacity-70 transition-opacity">
-                  Projects
-                </a>
-                <a href={PERSONAL_INFO.resumePdf} download="Mohan_Sri_Raghuram_resume.pdf" className="text-[#D7E2EA] text-sm sm:text-base md:text-[1.35rem] font-medium uppercase tracking-[0.05em] hover:opacity-70 transition-opacity">
-                  Resume
-                </a>
-                <a href="#contact" className="text-[#D7E2EA] text-sm sm:text-base md:text-[1.35rem] font-medium uppercase tracking-[0.05em] hover:opacity-70 transition-opacity">
-                  Contact
-                </a>
-              </nav>
-            </div>
-
-            {/* Massive Gradient Hero Title */}
-            <div className="mt-6 sm:mt-4 md:-mt-3 overflow-hidden tpl-fade-in" style={{ '--fade-y': '40px' } as React.CSSProperties} data-delay="150">
-              <h1 className="hero-heading font-black uppercase leading-[0.86] tracking-[-0.025em] whitespace-nowrap w-full text-center text-[10.8vw] sm:text-[11vw] lg:text-[11.2vw] select-none">
-                Hi, I&apos;m Raghuram
-              </h1>
-            </div>
-
-            <div className="flex-1" />
-
-            {/* Hero Bottom Row */}
-            <div className="flex justify-between items-end pb-7 sm:pb-8 md:pb-10 px-6 md:px-0 relative z-20">
-              <div className="tpl-fade-in" style={{ '--fade-y': '20px' } as React.CSSProperties} data-delay="350">
-                <p className="text-[#D7E2EA] font-light uppercase tracking-[0.05em] leading-[1.4] max-w-[180px] sm:max-w-[230px] md:max-w-[290px] text-[clamp(0.75rem,1.4vw,1.35rem)]">
-                  an ai systems engineer crafting deterministic &amp; scalable architectures
-                </p>
-              </div>
-
-              <div className="tpl-fade-in flex flex-col items-end gap-3" style={{ '--fade-y': '20px' } as React.CSSProperties} data-delay="500">
-                <button
-                  onClick={handleCopyPip}
-                  className="hidden sm:inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#D7E2EA]/25 bg-[#0C0C0C]/80 backdrop-blur-md text-[#D7E2EA] font-mono text-[11px] hover:border-[#D7E2EA]/60 transition-colors cursor-pointer"
-                  title="Copy pip install command"
-                >
-                  <Terminal className="w-3.5 h-3.5 text-[#BBCCD7]" />
-                  <span>pip install codegraph-engine</span>
-                  {pipCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 opacity-60" />}
-                </button>
-                <a href="#contact" className="contact-btn">
-                  Contact Me
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Centered Magnetic Portrait */}
-          <div
-            ref={magnetWrapRef}
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 sm:top-auto sm:bottom-0 sm:translate-y-0 z-10 w-[260px] sm:w-[340px] md:w-[410px] lg:w-[470px] pointer-events-none"
-          >
-            <div
-              ref={magnetInnerRef}
-              className="tpl-fade-in will-change-transform"
-              style={{ '--fade-y': '30px', transition: 'transform 0.6s ease-in-out' } as React.CSSProperties}
-              data-delay="600"
-            >
-              <img
-                src="/raghuram-portrait-nobg.png"
-                alt="Mohan Sri Raghuram"
-                className="w-full h-auto object-contain drop-shadow-[0_24px_55px_rgba(0,0,0,0.9)] [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)]"
-              />
-            </div>
-          </div>
-        </section>
+        {/* ===== ELIAS EDITORIAL AUTHOR HERO ===== */}
+        <EliasDemo />
 
         {/* ===== MARQUEE SECTION (2 Opposing Scroll-Driven Rows) ===== */}
         <section ref={marqueeSectionRef} className="w-full overflow-hidden pt-24 sm:pt-32 md:pt-40 pb-10 bg-[#0C0C0C]">
@@ -342,7 +242,7 @@ export function App() {
                       <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#BBCCD7]/70 px-3 py-1 rounded-full border border-[#D7E2EA]/15">
                         {item.tag}
                       </span>
-                      <span className="w-2 h-2 rounded-full bg-[#B600A8]" />
+                      <span className="w-2 h-2 rounded-full bg-[#FF4B2B]" />
                     </div>
                     <div>
                       <div className="hero-heading text-3xl sm:text-4xl font-black uppercase tracking-tight leading-none mb-2">
@@ -376,7 +276,7 @@ export function App() {
                       <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#BBCCD7]/70 px-3 py-1 rounded-full border border-[#D7E2EA]/15">
                         {item.tag}
                       </span>
-                      <span className="w-2 h-2 rounded-full bg-[#BE4C00]" />
+                      <span className="w-2 h-2 rounded-full bg-[#EAD3B5]" />
                     </div>
                     <div>
                       <div className="hero-heading text-3xl sm:text-4xl font-black uppercase tracking-tight leading-none mb-2">
@@ -398,16 +298,7 @@ export function App() {
 
         {/* ===== ABOUT SECTION ===== */}
         <section id="about" className="min-h-screen flex flex-col items-center justify-center py-20 px-5 sm:px-8 md:px-10 relative overflow-hidden">
-          {/* MotionSites Background Video 2 */}
-          <video
-            src="/videos/bg-2.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover opacity-40 pointer-events-none z-0"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0C0C0C] via-[#0C0C0C]/35 to-[#0C0C0C] pointer-events-none z-0" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,75,43,0.08),transparent_65%)] pointer-events-none z-0" />
           {/* 4 Floating Corner 3D Objects from Template */}
           <div
             className="absolute top-[4%] left-[1%] sm:left-[2%] md:left-[4%] w-[120px] sm:w-[160px] md:w-[210px] z-0 tpl-fade-in"
@@ -462,21 +353,28 @@ export function App() {
                 </h2>
               </div>
 
-              {/* Scroll-Scrubbed Character Opacity Reveal */}
+              {/* Scroll-Scrubbed Character Opacity Reveal (word-grouped so words never break mid-word) */}
               <p
                 ref={aboutTextRef}
-                className="text-[#D7E2EA] font-medium text-center leading-[1.7] max-w-[580px] text-[clamp(1rem,2vw,1.35rem)]"
+                className="text-[#F5F2EB] font-medium text-center leading-[1.7] max-w-[620px] text-[clamp(1.05rem,2vw,1.35rem)]"
               >
-                {ABOUT_TEXT.split('').map((char, i) => (
-                  <span key={i} className="relative inline-block">
-                    <span className="invisible font-medium">{char === ' ' ? '\u00A0' : char}</span>
-                    <span
-                      className="char-visible absolute inset-0 font-medium text-[#D7E2EA] transition-opacity duration-100"
-                      style={{ opacity: 0.2 }}
-                    >
-                      {char === ' ' ? '\u00A0' : char}
+                {ABOUT_TEXT.split(' ').map((word, wIdx, arr) => (
+                  <React.Fragment key={wIdx}>
+                    <span className="inline-block whitespace-nowrap">
+                      {word.split('').map((char, cIdx) => (
+                        <span key={cIdx} className="relative inline-block">
+                          <span className="invisible font-medium">{char}</span>
+                          <span
+                            className="char-visible absolute inset-0 font-medium text-[#F5F2EB] transition-opacity duration-100"
+                            style={{ opacity: 0.2 }}
+                          >
+                            {char}
+                          </span>
+                        </span>
+                      ))}
                     </span>
-                  </span>
+                    {wIdx < arr.length - 1 ? ' ' : ''}
+                  </React.Fragment>
                 ))}
               </p>
             </div>
@@ -489,18 +387,24 @@ export function App() {
           </div>
         </section>
 
-        {/* ===== SERVICES SECTION (Crisp White Rounded-Top Sheet) ===== */}
+        {/* ===== SERVICES SECTION (Warm Archival Editorial Sheet) ===== */}
         <section
           id="services"
-          className="flex flex-col py-20 px-5 sm:py-24 sm:px-8 md:py-32 md:px-10 rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] bg-white"
+          className="relative flex flex-col py-20 px-5 sm:py-24 sm:px-8 md:py-32 md:px-10 rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] bg-[#F5F2EB] overflow-hidden"
+          style={{
+            backgroundImage: "url('/services-bg.jpg')",
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
         >
-          <div className="tpl-fade-in" style={{ '--fade-y': '40px' } as React.CSSProperties} data-delay="0">
-            <h2 className="font-black uppercase leading-[0.85] tracking-[-0.02em] text-center w-full mb-16 sm:mb-20 md:mb-28 text-[clamp(3rem,12vw,160px)] text-[#0C0C0C]">
+          <div className="absolute inset-0 bg-[#F5F2EB]/45 pointer-events-none" />
+          <div className="relative z-10 tpl-fade-in" style={{ '--fade-y': '40px' } as React.CSSProperties} data-delay="0">
+            <h2 className="font-black uppercase leading-[0.85] tracking-[-0.02em] text-center w-full mb-16 sm:mb-20 md:mb-28 text-[clamp(3rem,12vw,160px)] text-[#171412]">
               Services
             </h2>
           </div>
 
-          <div className="flex flex-col w-full items-center">
+          <div className="relative z-10 flex flex-col w-full items-center">
             {SERVICES.map((service, i) => (
               <div
                 key={service.number}
@@ -508,16 +412,16 @@ export function App() {
                 style={{ '--fade-y': '30px' } as React.CSSProperties}
                 data-delay={String(i * 100)}
               >
-                {i > 0 && <div className="w-full border-t border-[#0C0C0C]/15" />}
+                {i > 0 && <div className="w-full border-t border-[#171412]/15" />}
                 <div className="flex items-start gap-6 sm:gap-8 md:gap-10 py-8 sm:py-10 md:py-12 w-full">
-                  <span className="font-black uppercase leading-[0.85] shrink-0 text-[clamp(3rem,10vw,140px)] text-[#0C0C0C]">
+                  <span className="font-black uppercase leading-[0.85] shrink-0 text-[clamp(3rem,10vw,140px)] text-[#171412]">
                     {service.number}
                   </span>
                   <div className="flex flex-col gap-2 sm:gap-4 md:gap-5 pt-1">
-                    <span className="font-medium uppercase text-[clamp(1rem,2.2vw,2.1rem)] text-[#0C0C0C]">
+                    <span className="font-medium uppercase text-[clamp(1rem,2.2vw,2.1rem)] text-[#171412]">
                       {service.name}
                     </span>
-                    <span className="font-light leading-[1.7] max-w-[672px] text-[clamp(0.85rem,1.6vw,1.25rem)] text-[#0C0C0C]/65">
+                    <span className="font-light leading-[1.7] max-w-[672px] text-[clamp(0.85rem,1.6vw,1.25rem)] text-[#171412]/75">
                       {service.description}
                     </span>
                   </div>
@@ -527,177 +431,12 @@ export function App() {
           </div>
         </section>
 
-        {/* ===== PROJECTS SECTION (Sticky-Stacking Scaling Cards) ===== */}
+        {/* ===== PROJECTS SECTION (Lightweight Two-Page Editorial Book) ===== */}
         <section
-          ref={projectsSectionRef}
           id="projects"
-          className="relative px-5 sm:px-8 md:px-10 rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 z-10 bg-[#0C0C0C]"
+          className="relative z-10 bg-[#0C0C0C] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 overflow-x-clip"
         >
-          <div className="flex flex-col items-center py-20 sm:py-24 md:py-32">
-            <div className="tpl-fade-in w-full" style={{ '--fade-y': '40px' } as React.CSSProperties} data-delay="0">
-              <h2 className="hero-heading font-black uppercase leading-[0.85] tracking-[-0.02em] text-center w-full text-[clamp(3rem,12vw,160px)]">
-                Projects
-              </h2>
-            </div>
-          </div>
-
-          <div>
-            {showcaseProjects.map((project, index) => {
-              const displayNum = String(index + 1).padStart(2, '0');
-              const liveUrl = project.links.liveDemo || project.links.github || '#';
-              const heroMetric = project.metrics[0]?.value || 'VERIFIED';
-              const heroMetricLabel = project.metrics[0]?.label || 'ARCHITECTURE';
-              const terminalCmd =
-                project.terminalSimulation?.command ||
-                `deploy --project ${(project.repoName || project.id).toLowerCase()} --verify`;
-              const terminalLines =
-                project.terminalSimulation?.outputLines?.slice(0, 3) || [
-                  `✓ ${project.deploymentStatus}`,
-                  `✓ Stack: ${project.techStack.slice(0, 3).join(' · ')}`,
-                  `✓ Production contracts verified`,
-                ];
-
-              return (
-                <div
-                  key={project.id}
-                  className="h-[80vh] sm:h-[84vh] flex items-start justify-center sticky top-16 sm:top-20 md:top-24"
-                >
-                  <div
-                    data-project-index={index}
-                    style={{ top: `${index * 22}px`, transformOrigin: 'top center' }}
-                    className="tpl-project-card absolute w-full max-w-[1600px] rounded-[34px] sm:rounded-[48px] md:rounded-[56px] border-2 border-[#D7E2EA] p-5 sm:p-7 md:p-9 flex flex-col gap-5 sm:gap-6 md:gap-8 bg-[#0C0C0C] shadow-[0_-18px_60px_rgba(0,0,0,0.85)] will-change-transform"
-                  >
-                    {/* Card Header */}
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                      <div className="flex items-center gap-5 sm:gap-8 md:gap-10">
-                        <span className="text-[#D7E2EA] font-black uppercase leading-[0.85] text-[clamp(2.8rem,8vw,110px)]">
-                          {displayNum}
-                        </span>
-                        <div className="flex flex-col gap-1">
-                          <span className="text-[#BBCCD7]/70 font-mono uppercase tracking-[0.12em] text-xs sm:text-sm">
-                            {project.category}
-                          </span>
-                          <span className="text-[#D7E2EA] font-bold tracking-tight text-[clamp(1.25rem,2.4vw,2.2rem)]">
-                            {project.title}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-3 self-start sm:self-center">
-                        <a
-                          href={project.links.github || liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center rounded-full border border-[#D7E2EA]/35 px-5 py-2.5 text-[#D7E2EA]/85 font-medium uppercase tracking-[0.1em] text-xs sm:text-sm hover:bg-[#D7E2EA]/10 transition-colors"
-                        >
-                          GitHub
-                        </a>
-                        <a
-                          href={liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#D7E2EA] px-7 sm:px-9 py-2.5 sm:py-3 text-[#D7E2EA] font-medium uppercase tracking-[0.1em] text-xs sm:text-sm whitespace-nowrap hover:bg-[#D7E2EA] hover:text-[#0C0C0C] transition-colors"
-                        >
-                          <span>{project.id === 'codegraph-mcp' ? 'PyPI Registry' : 'Live Project'}</span>
-                          <ArrowUpRight className="w-4 h-4" />
-                        </a>
-                      </div>
-                    </div>
-
-                    {/* 2-Column Visual Showcase (40% / 60% matching template) */}
-                    <div className="flex flex-col md:flex-row gap-4 md:gap-5 w-full">
-                      {/* Left Column (40%): Giant Impact Metric + Live Terminal Console */}
-                      <div className="flex flex-col gap-4 md:gap-5 w-full md:w-[40%]">
-                        {/* Top Visual Block: Oversized Metallic Metric */}
-                        <div className="rounded-[24px] md:rounded-[38px] border border-[#D7E2EA]/18 bg-gradient-to-br from-[#171922] via-[#101218] to-[#0C0C0C] p-6 sm:p-7 flex flex-col justify-between min-h-[145px] sm:min-h-[175px] relative overflow-hidden">
-                          <div className="flex items-center justify-between">
-                            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#BBCCD7]/70">
-                              {heroMetricLabel}
-                            </span>
-                            <span className="w-2 h-2 rounded-full bg-[#B600A8]" />
-                          </div>
-                          <div className="hero-heading font-black uppercase leading-[0.92] tracking-tight text-3xl sm:text-4xl lg:text-5xl mt-3">
-                            {heroMetric}
-                          </div>
-                        </div>
-
-                        {/* Bottom Visual Block: Dark Terminal Console */}
-                        <div className="rounded-[24px] md:rounded-[38px] border border-[#D7E2EA]/18 bg-[#101116] p-5 sm:p-6 flex flex-col justify-between flex-1 min-h-[175px] sm:min-h-[225px]">
-                          <div className="flex items-center justify-between pb-3 border-b border-[#D7E2EA]/10">
-                            <div className="flex items-center gap-1.5">
-                              <span className="w-2.5 h-2.5 rounded-full bg-[#B600A8]/80" />
-                              <span className="w-2.5 h-2.5 rounded-full bg-[#7621B0]/80" />
-                              <span className="w-2.5 h-2.5 rounded-full bg-[#BE4C00]/80" />
-                            </div>
-                            <span className="font-mono text-[10px] text-[#D7E2EA]/45 uppercase tracking-widest">
-                              RUNTIME
-                            </span>
-                          </div>
-                          <div className="font-mono text-[11px] sm:text-xs space-y-2 my-auto py-3 overflow-hidden">
-                            <div className="text-[#BBCCD7] truncate">
-                              <span className="text-[#B600A8] mr-1.5">$</span>
-                              {terminalCmd}
-                            </div>
-                            {terminalLines.map((line, lIdx) => (
-                              <div key={lIdx} className="text-[#D7E2EA]/75 truncate text-[10.5px] sm:text-[11px]">
-                                {line}
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Right Column (60%): Large Editorial Showcase Stage */}
-                      <div className="w-full md:w-[60%] rounded-[24px] md:rounded-[38px] border border-[#D7E2EA]/18 bg-gradient-to-br from-[#161820] via-[#111218] to-[#0C0C0C] p-6 sm:p-8 md:p-10 flex flex-col justify-between gap-6">
-                        <div className="space-y-5">
-                          <div className="flex items-center justify-between">
-                            <span className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#D7E2EA] px-3 py-1 rounded-full border border-[#D7E2EA]/20 bg-[#0C0C0C]/60">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                              {project.deploymentStatus}
-                            </span>
-                            <span className="font-mono text-xs text-[#D7E2EA]/45 hidden sm:inline">
-                              {project.repoName}
-                            </span>
-                          </div>
-
-                          <p className="text-[#D7E2EA] font-normal text-lg sm:text-2xl md:text-[1.6rem] leading-[1.35]">
-                            {project.tagline}
-                          </p>
-
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                            {project.architectureHighlights.slice(0, 2).map((hl, hIdx) => (
-                              <div
-                                key={hIdx}
-                                className="p-3.5 rounded-2xl border border-[#D7E2EA]/12 bg-[#0C0C0C]/55 text-[#D7E2EA]/80 text-xs sm:text-sm font-light leading-relaxed"
-                              >
-                                {hl}
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-5 border-t border-[#D7E2EA]/12">
-                          <div className="flex flex-wrap gap-1.5">
-                            {project.techStack.slice(0, 5).map((tech) => (
-                              <span
-                                key={tech}
-                                className="font-mono text-[10.5px] px-3 py-1 rounded-full border border-[#D7E2EA]/20 text-[#D7E2EA]/90 bg-[#0C0C0C]/70"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                          <span className="font-mono text-[11px] text-[#BBCCD7]/70 shrink-0">
-                            {project.metrics[1]?.value || 'PRODUCTION VERIFIED'}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <ProjectsBook />
         </section>
 
         {/* ===== CONTACT & FOOTER SECTION ===== */}

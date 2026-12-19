@@ -358,6 +358,46 @@ export const PROJECTS: ProjectCaseStudy[] = [
       { label: "EVALUATION", value: "LLM RUBRIC-BASED", color: "text-cyan-400" },
       { label: "QUESTIONING", value: "REAL-TIME ADAPTIVE", color: "text-emerald-400" }
     ]
+  },
+  {
+    id: "orriv",
+    number: "05",
+    title: "Orriv.",
+    repoName: "Orriv.",
+    category: "IN-BROWSER AI APP BUILDER",
+    tagline: "Full-stack AI web builder with client-side Sucrase TSX compilation, multi-provider LLM orchestration, WCAG contrast enforcement, and 1-click Cloudflare/ZIP export.",
+    deploymentStatus: "DEPLOYED ON CLOUDFLARE WORKERS",
+    accentColor: "amber",
+    summary:
+      "Built Orriv. on Next.js 15, React 19, and Cloudflare Workers — featuring an in-browser sandboxed srcDoc iframe compiler (Sucrase), silent self-healing preview, Visual DOM Editor, Color Studio, DESIGN.md system loader, and Vite/Next.js ZIP export.",
+    challenge:
+      "AI-generated multi-file React apps often suffer from silent blank preview screens, missing imports, contrast violations, and slow server-side sandboxes.",
+    solution:
+      "Engineered a client-side Sucrase TSX/ES-module compiler inside a sandboxed iframe with UI_KIT_FILES protection, live DOM audits, blank-screen self-heal loops, and WCAG contrast enforcement.",
+    architectureHighlights: [
+      "Client-side Sucrase 3.35 TSX/ES-module iframe compiler with live DOM audits & silent auto-repair",
+      "Multi-provider LLM streaming (/api/chat) supporting Gemini, OpenAI, Anthropic, Groq, OpenRouter & Ollama",
+      "Visual DOM Editor, Color Studio (WCAG contrast math), Quality Inspector, and Vite/Next.js ZIP export"
+    ],
+    techStack: ["Next.js 15", "React 19", "TypeScript", "Tailwind v4", "Sucrase", "Cloudflare Workers"],
+    links: {
+      github: "https://github.com/raghurammrsd/Orriv.",
+      liveDemo: "https://orriv.msriraghuram.workers.dev",
+      docs: "https://github.com/raghurammrsd/Orriv.#readme"
+    },
+    metrics: [
+      { label: "COMPILER", value: "IN-BROWSER SUCRASE", color: "text-amber-400" },
+      { label: "TESTS", value: "11 VITEST PASSING", color: "text-emerald-400" },
+      { label: "RUNTIME", value: "CLOUDFLARE WORKERS", color: "text-cyan-400" }
+    ],
+    terminalSimulation: {
+      command: "npm test && npx wrangler deploy",
+      outputLines: [
+        "✓ 11 regression tests passed (orriv.test.ts)",
+        "✓ UI_KIT_FILES & SAFE_INDEX_TSX compile/execution verified",
+        "✓ Deployed to https://orriv.msriraghuram.workers.dev"
+      ]
+    }
   }
 ];
 

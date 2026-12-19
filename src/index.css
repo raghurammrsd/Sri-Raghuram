@@ -14,7 +14,7 @@ html, body {
   background-color: #0C0C0C;
   color: #D7E2EA;
   font-family: 'Kanit', sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -27,9 +27,9 @@ html, body {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
 }
 
-/* Template Gradient Text Utility */
+/* Warm Editorial Gradient Text Utility */
 .hero-heading {
-  background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+  background: linear-gradient(180deg, #F5F2EB 0%, #EAD3B5 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -48,9 +48,9 @@ html, body {
   letter-spacing: 0.1em;
   font-size: 0.75rem;
   white-space: nowrap;
-  background: linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%);
-  box-shadow: 0px 4px 12px rgba(181, 1, 167, 0.3), 4px 4px 12px #7721B1 inset;
-  outline: 2px solid #E3E3E3;
+  background: linear-gradient(123deg, #171412 5%, #FF4B2B 60%, #E03A1E 100%);
+  box-shadow: 0px 4px 16px rgba(255, 75, 43, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  outline: 1.5px solid rgba(245, 242, 235, 0.55);
   outline-offset: -3px;
   transition: opacity 0.2s, transform 0.2s;
   cursor: pointer;
@@ -95,6 +95,6 @@ html, body {
 
 /* Selection */
 ::selection {
-  background: #B600A8;
-  color: #ffffff;
+  background: #FF4B2B;
+  color: #0C0C0C;
 }
