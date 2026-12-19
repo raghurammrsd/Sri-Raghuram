@@ -401,7 +401,7 @@ export function ProjectsBook() {
     : `${currentProject?.number} · ${currentProject?.title}`;
 
   return (
-    <div ref={runwayRef} className="relative w-full h-[360svh]">
+    <div ref={runwayRef} className="relative w-full h-[300svh] md:h-[360svh]">
       <div
         tabIndex={0}
         onKeyDown={(e) => {
@@ -414,7 +414,7 @@ export function ProjectsBook() {
           }
         }}
         aria-label="Interactive Projects Book"
-        className="sticky top-0 w-full h-[100svh] bg-[#101014] text-[#F4EEE2] overflow-hidden flex flex-col justify-between px-5 sm:px-10 md:px-14 py-8 sm:py-10 select-none outline-none"
+        className="sticky top-0 w-full h-[100svh] bg-[#101014] text-[#F4EEE2] overflow-hidden flex flex-col justify-between px-4 sm:px-10 md:px-14 py-5 sm:py-10 select-none outline-none"
         style={{
           fontFamily: "'Figtree', -apple-system, BlinkMacSystemFont, sans-serif",
           backgroundImage:
@@ -422,9 +422,9 @@ export function ProjectsBook() {
         }}
       >
         {/* Top Desk Header */}
-        <header className="relative z-20 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="font-black tracking-[-0.04em] text-lg sm:text-xl text-[#F5F2EB]">
+        <header className="relative z-20 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
+          <div className="flex items-center gap-3 shrink-0">
+            <span className="font-black tracking-[-0.04em] text-base sm:text-xl text-[#F5F2EB]">
               RAGHURAM.
             </span>
             <span className="hidden sm:inline-block font-mono text-[11px] uppercase tracking-[0.16em] text-[#F2E2C9]/60">
@@ -432,8 +432,8 @@ export function ProjectsBook() {
             </span>
           </div>
 
-          {/* Quick Chapter Pills */}
-          <div className="flex items-center gap-1.5 flex-wrap justify-end">
+          {/* Quick Chapter Pills (horizontal scroll on mobile) */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap sm:justify-end">
             <button
               type="button"
               onClick={() => scrollToSpread(-1)}
@@ -513,17 +513,17 @@ export function ProjectsBook() {
 
           {/* 3D Book Rig — larger, positioned cleanly beside Intro when closed */}
           <div
-            className="relative w-full max-w-[1140px] h-[540px] sm:h-[590px] transition-transform duration-500 ease-out"
+            className="relative w-full max-w-[1140px] h-[68svh] md:h-[590px] transition-transform duration-500 ease-out"
             style={{
               transform: closed
-                ? 'translateX(-4%) perspective(1600px) rotateX(15deg) rotateY(-6deg) rotateZ(-4deg) scale(0.92)'
+                ? 'perspective(1600px) rotateX(8deg) rotateY(-3deg) rotateZ(-2deg) scale(0.96)'
                 : 'translateX(0%) perspective(1600px) rotateX(4deg) rotateY(0deg) rotateZ(0deg) scale(1)',
               transformStyle: 'preserve-3d',
             }}
           >
-            {/* Open Two-Page Spread */}
+            {/* Open Two-Page Spread (scrollable vertically on mobile if needed, crisp 2-column on md+) */}
             <div
-              className="absolute inset-0 grid grid-cols-1 md:grid-cols-2 rounded-lg overflow-hidden border border-[#2a2b24]/40 shadow-[0_24px_50px_rgba(0,0,0,0.65)] transition-opacity duration-300"
+              className="absolute inset-0 grid grid-cols-1 md:grid-cols-2 rounded-lg overflow-y-auto md:overflow-hidden border border-[#2a2b24]/40 shadow-[0_24px_50px_rgba(0,0,0,0.65)] transition-opacity duration-300"
               style={{
                 opacity: closed ? 0 : 1,
                 pointerEvents: closed ? 'none' : 'auto',

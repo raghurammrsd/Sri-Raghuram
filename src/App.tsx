@@ -297,11 +297,11 @@ export function App() {
         </section>
 
         {/* ===== ABOUT SECTION ===== */}
-        <section id="about" className="min-h-screen flex flex-col items-center justify-center py-20 px-5 sm:px-8 md:px-10 relative overflow-hidden">
+        <section id="about" className="min-h-screen flex flex-col items-center justify-center py-28 sm:py-24 px-5 sm:px-8 md:px-10 relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,75,43,0.08),transparent_65%)] pointer-events-none z-0" />
           {/* 4 Floating Corner 3D Objects from Template */}
           <div
-            className="absolute top-[4%] left-[1%] sm:left-[2%] md:left-[4%] w-[120px] sm:w-[160px] md:w-[210px] z-0 tpl-fade-in"
+            className="absolute top-[3%] sm:top-[4%] left-[2%] md:left-[4%] w-[78px] sm:w-[150px] md:w-[205px] z-0 opacity-85 sm:opacity-100 tpl-fade-in"
             style={{ '--fade-x': '-80px', '--fade-y': '0px' } as React.CSSProperties}
             data-delay="100"
           >
@@ -313,7 +313,7 @@ export function App() {
             />
           </div>
           <div
-            className="absolute bottom-[8%] left-[3%] sm:left-[6%] md:left-[10%] w-[100px] sm:w-[140px] md:w-[180px] z-0 tpl-fade-in"
+            className="absolute bottom-[4%] sm:bottom-[8%] left-[3%] sm:left-[6%] md:left-[10%] w-[74px] sm:w-[135px] md:w-[180px] z-0 opacity-85 sm:opacity-100 tpl-fade-in"
             style={{ '--fade-x': '-80px', '--fade-y': '0px' } as React.CSSProperties}
             data-delay="250"
           >
@@ -325,7 +325,7 @@ export function App() {
             />
           </div>
           <div
-            className="absolute top-[4%] right-[1%] sm:right-[2%] md:right-[4%] w-[120px] sm:w-[160px] md:w-[210px] z-0 tpl-fade-in"
+            className="absolute top-[3%] sm:top-[4%] right-[2%] md:right-[4%] w-[78px] sm:w-[150px] md:w-[205px] z-0 opacity-85 sm:opacity-100 tpl-fade-in"
             style={{ '--fade-x': '80px', '--fade-y': '0px' } as React.CSSProperties}
             data-delay="150"
           >
@@ -337,7 +337,7 @@ export function App() {
             />
           </div>
           <div
-            className="absolute bottom-[8%] right-[3%] sm:right-[6%] md:right-[10%] w-[130px] sm:w-[170px] md:w-[220px] z-0 tpl-fade-in"
+            className="absolute bottom-[4%] sm:bottom-[8%] right-[3%] sm:right-[6%] md:right-[10%] w-[80px] sm:w-[160px] md:w-[215px] z-0 opacity-85 sm:opacity-100 tpl-fade-in"
             style={{ '--fade-x': '80px', '--fade-y': '0px' } as React.CSSProperties}
             data-delay="300"
           >
