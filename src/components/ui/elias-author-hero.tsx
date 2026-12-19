@@ -1381,7 +1381,7 @@ const PortraitThought = ({ x, delay }: { x: MotionStyle['x']; delay: number }) =
       initial={{ opacity: 0, y: 12, scale: 0.92 }}
       animate={started ? { opacity: 1, y: 0, scale: 1 } : undefined}
       transition={reveal(reduceMotion, delay, 0.6)}
-      className='pointer-events-none hidden sm:flex flex-col items-end absolute top-[32%] left-[12%] md:top-[34%] md:left-[16%] lg:top-[35%] lg:left-[20.5%] z-20'
+      className='pointer-events-none hidden sm:flex flex-col items-end absolute top-[28%] left-[8%] md:top-[29%] md:left-[12%] lg:top-[30%] lg:left-[15.5%] z-20'
     >
       <div className='relative rounded-[22px] border-[1.5px] border-[#171412] bg-[#F5F2EB] px-4 py-2.5 shadow-[3px_3px_0px_#171412] min-w-[215px]'>
         <div className='flex items-center justify-between gap-3'>
