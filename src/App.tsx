@@ -401,7 +401,7 @@ export function App() {
             backgroundPosition: 'center',
           }}
         >
-          <div className="absolute inset-0 bg-[#F5F2EB]/45 pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_75%_at_50%_50%,rgba(245,242,235,0.42),transparent_85%)] pointer-events-none" />
           <div className="relative z-10 tpl-fade-in" style={{ '--fade-y': '40px' } as React.CSSProperties} data-delay="0">
             <h2 className="font-black uppercase leading-[0.85] tracking-[-0.02em] text-center w-full mb-16 sm:mb-20 md:mb-28 text-[clamp(3rem,12vw,160px)] text-[#171412]">
               Services
